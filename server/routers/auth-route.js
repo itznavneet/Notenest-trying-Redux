@@ -11,7 +11,6 @@ router.get('/', async (req, res) => {
         console.log(error)
     }
 });
-
 router.post('/register', async (req, res) => {
     try {
         const { name, email, password } = req.body;
@@ -33,13 +32,14 @@ router.post('/login', async (req, res) => {
         if (!match)
             return res.status(400).json({ error: "Invalid credentials" });
 
-         // Generate JWT Token
+        // Generate JWT Token
         const token = jwt.sign(
             { userId: user._id },
             process.env.JWT_SECRET_KEY,
             { expiresIn: "7d" }
         );
 
+        //notice that I have pass token and user data access on client side.I have send through axios these data to my context function where it get stored to localStorage. Now whenever, I need the data back I can access through context api.
         res.json({
             token,
             user: {

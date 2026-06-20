@@ -2,10 +2,12 @@ import { useState } from "react";
 import "./PageStyles.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-  import {toast } from 'react-toastify';
-  import { useAuth } from "../context/AuthContext";
-  import {z} from 'zod'
-  import { BASE_URL } from "../config";
+import { toast } from 'react-toastify';
+// import { useAuth } from "../context/AuthContext";
+import { z } from 'zod'
+import { BASE_URL } from "../config";
+import { useDispatch } from "react-redux";
+import { login } from "../redux/authSlice";
 
 
 // ✅ Define login validation schema
@@ -14,34 +16,34 @@ const loginSchema = z.object({
   password: z.string().min(4, "Password must be at least 4 characters"),
 });
 
-  export default function Login() {
-  const {login } = useAuth();
+export default function Login() {
+  const dispatch = useDispatch()
+  // const {login } = useAuth();
 
-  const navigate= useNavigate()
-  const [form, setForm] = useState({email: '', password: '' });
+  const navigate = useNavigate()
+  const [form, setForm] = useState({ email: '', password: '' });
 
   const handleChange = (e) => {
-    setForm({...form, [e.target.name]: e.target.value});
+    setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-   const handleSubmit = async (e) => {
-  e.preventDefault();
-  const result= loginSchema.safeParse(form)
-  if(!result.success){
-    result.error?.issues?.forEach((err) => toast.error(err.message));
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const result = loginSchema.safeParse(form)
+    if (!result.success) {
+      result.error?.issues?.forEach((err) => toast.error(err.message));// zod error toast will show
       return;
-  }
-  try {
-    const res = await axios.post(`${BASE_URL}/api/auth/login`, form);
-    const { token, user } = res.data;
-
-    login(user, token); // ✅ use context
-    toast.success("Login successful!");
-    navigate('/');
-  } catch (err) {
-    toast.error("Error: " + err.response.data.error);
-  }
-};
+    }
+    try {
+      const res = await axios.post(`${BASE_URL}/api/auth/login`, form);
+      const { token, user } = res.data;
+      dispatch(login({ user, token }));
+      toast.success("Login successful!");
+      navigate('/');
+    } catch (err) {
+      toast.error("Error: " + err.response.data.error);
+    }
+  };
 
 
   return (

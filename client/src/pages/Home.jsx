@@ -4,15 +4,17 @@ import Footer from "../components/Footer";
 import EventForm from "../components/EventForm";
 import axios from "axios";
 import { toast } from "react-toastify";
-import { useAuth } from "../context/AuthContext";
+// import { useAuth } from "../context/AuthContext";
 import { BASE_URL } from "../config";
+import { useSelector } from "react-redux";
 
 export default function Home() {
   const [showForm, setShowForm] = useState(false);
   const [username, setUsername] = useState("");
   const [events, setEvents] = useState([]);
+   const { token, user } = useSelector((state) => state.auth);
 
-  const { token, user } = useAuth();
+  // const { token, user } = useAuth();
 
   const handleClose = () => {
     setShowForm(false);

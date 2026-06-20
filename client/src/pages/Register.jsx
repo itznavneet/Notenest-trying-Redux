@@ -4,8 +4,10 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { z } from "zod";
-import { useAuth } from "../context/AuthContext";
+// import { useAuth } from "../context/AuthContext";
 import { BASE_URL } from "../config";
+import { useDispatch } from "react-redux";
+import { login } from "../redux/authSlice";
 
 
 // Zod validation schema
@@ -16,8 +18,9 @@ const registerSchema = z.object({
 });
 
 export default function Register() {
+  const dispatch= useDispatch()
   const navigate = useNavigate();
-  const { login } = useAuth();
+  // const { login } = useAuth(); //work to save data in localStorage
 
   const [form, setForm] = useState({
     name: "",
@@ -44,7 +47,7 @@ export default function Register() {
       const res = await axios.post(`${BASE_URL}/api/auth/register`, form);
       const { token, user } = res.data;
 
-      login(user, token); // store in context
+      dispatch(login({token, user}))
       toast.success("Registration successful!");
       navigate("/");
     } catch (err) {

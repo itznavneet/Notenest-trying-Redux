@@ -8,7 +8,7 @@ const auth = (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
-    req.user = decoded.userId;
+    req.user = decoded.userId; //req.user will now have userId of that particular user
     next();
   } catch {
     res.status(400).json({ error: "Invalid token" });

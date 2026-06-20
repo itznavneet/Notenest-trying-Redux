@@ -1,14 +1,20 @@
 import { Link, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 import { toast } from "react-toastify";
-import { useAuth } from "../context/AuthContext";
+// import { useAuth } from "../context/AuthContext";
+import { useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
+import { logout } from "../redux/authSlice";
 
 export default function Navbar() {
-  const { logout, user } = useAuth();  // get user directly from context
+  // const { logout, user } = useAuth();  // get user directly from context
+  const dispatch= useDispatch()
   const navigate = useNavigate();
 
+    const { user } = useSelector((state) => state.auth);
+
   const handleLogout = () => {
-    logout();
+    dispatch(logout())
     toast.info("Logged out");
     navigate("/login");
   };

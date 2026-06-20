@@ -23,27 +23,27 @@ export default function EventForm({ handleClose }) {
 
     const token = localStorage.getItem("event-noter-token");
 
- const handleSubmit = async (e) => {
-    e.preventDefault();
+    const handleSubmit = async (e) => {
+        e.preventDefault();
 
-    const formattedTime = `${timeHour.padStart(2, '0')}:${timeMinute.padStart(2, '0')} ${timePeriod}`;
+        const formattedTime = `${timeHour.padStart(2, '0')}:${timeMinute.padStart(2, '0')} ${timePeriod}`;
 
-    try {
-        await axios.post(`${BASE_URL}/api/events/add`, {
-            ...event,
-            time: formattedTime, // 👈 Ensure this gets passed, not event.time
-        }, {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        });
+        try {
+            await axios.post(`${BASE_URL}/api/events/add`, {
+                ...event,
+                time: formattedTime, // 👈 Ensure this gets passed, not event.time
+            }, {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            });
 
-        toast.success("Event created!");
-        handleClose();
-    } catch (err) {
-        toast.error("Error: " + (err.response?.data?.error || "Event creation failed"));
-    }
-};
+            toast.success("Event created!");
+            handleClose();
+        } catch (err) {
+            toast.error("Error: " + (err.response?.data?.error || "Event creation failed"));
+        }
+    };
 
 
     return (
